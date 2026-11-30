@@ -3,4 +3,6 @@
 # Autostart Hyprland session.
 # =============================================================================
 
-[[ -z $HYPRLAND_INSTANCE_SIGNATURE ]] && start-hyprland
+command -v start-hyprland >&/dev/null \
+  && [[ -z $HYPRLAND_INSTANCE_SIGNATURE ]] \
+  && start-hyprland
