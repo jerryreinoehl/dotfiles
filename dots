@@ -40,7 +40,7 @@ configs=(
   [VIM]=".vim/"
   [X]=".xinitrc:.Xmodmap:.Xresources"
   [ZATHURA]=".config/zathura/"
-  [ZSH]=".zshenv:.config/zsh/"
+  [ZSH]=".zshenv:.config/zsh/:.config/pscfg"
 )
 
 # Path to config file.
