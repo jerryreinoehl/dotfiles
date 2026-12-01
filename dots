@@ -30,6 +30,7 @@ configs=(
   [GDB]=".config/gdb"
   [GIT]=".config/git/"
   [GNUPG]=".config/gnupg/"
+  [HYPR]=".config/hypr"
   [LIBVIRT]=".config/libvirt/"
   [LOCAL]=".local/"
   [NVIM]=".config/nvim/"
