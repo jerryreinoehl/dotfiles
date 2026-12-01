@@ -28,6 +28,7 @@ configs=(
   [DIRCOLORS]=".dircolors"
   [FONTCONFIG]=".config/fontconfig/"
   [GDB]=".config/gdb"
+  [GHOSTTY]=".config/ghostty"
   [GIT]=".config/git/"
   [GNUPG]=".config/gnupg/"
   [HYPR]=".config/hypr"
