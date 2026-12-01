@@ -1,10 +1,10 @@
 # ============================================================================
 # prompt.zsh
-# v3.2.0
+# v3.3.0
 # ============================================================================
 
 declare -A PSCFG
-PSCFG[version]="3.2.0"
+PSCFG[version]="3.3.0"
 
 PSCFG[venv.color]="3;33"
 PSCFG[host.color]="1;32"
@@ -280,6 +280,31 @@ __prompt_get_component() {
   done
 }
 
+# Loads prompt configuration from a file.
+# Each line of the configuration file must contain a key and value separated
+# by a space. Lines beginning with "#" are comments.
+#
+# e.g
+#   mode short
+#   host.color 1;32
+#
+# $1 - file to load
+__prompt_pscfg_load() {
+  local file="$1"
+  local line var val
+
+  if [[ ! -r "$file" ]]; then
+    echo >&2 "unable to read $file"
+    return
+  fi
+
+  <"$file" while read line; do
+    [[ "${line:0:1}" == "#" ]] && continue
+    read var val <<<"$line"
+    [[ -n "$var" && -n "$val" ]] && PSCFG[$var]="$val"
+  done
+}
+
 # Sets or shows prompt configuration.
 # $1 - configuration variable (ex. "host.color")
 # $2 - value to set variable to (*optional) (ex. "1;32")
@@ -287,8 +312,24 @@ __prompt_get_component() {
 pscfg() {
   local var="$1"
   local val="$2"
+  local fmt
+
+  if [[ "$var" == "load" ]]; then
+    __prompt_pscfg_load "$val"
+    return
+  fi
+
+  if [[ -z "$var" && -z "$val" ]]; then
+    [[ -t 1 ]] && fmt="\e[35m%s\e[0m = \e[32m%s\e[0m\n" || fmt="%s = %s\n"
+    for var in "${(@ki)PSCFG}"; do
+      printf "$fmt" "$var" "${(qqq)PSCFG[$var]}"
+    done
+    return
+  fi
 
   [[ -n "$val" ]] \
     && PSCFG[$var]="$val" \
     || echo "$PSCFG[$var]"
 }
+
+[[ -r "$XDG_CONFIG_HOME/pscfg" ]] && pscfg load "$XDG_CONFIG_HOME/pscfg"
