@@ -265,8 +265,11 @@ hl.bind(mainMod .. " + Ctrl + Q", hl.dsp.exec_cmd("command -v hyprshutdown >/dev
 -- mainMod + V: Toggle floating
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 
--- mainMod + F: Toggle fullscreen
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
+-- mainMod + F: Toggle maximized
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
+--
+-- mainMod + Shift + F: Toggle fullscreen
+hl.bind(mainMod .. " + Shift + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
 
 --hl.bind(mainMod .. " + Y", hl.dsp.window.pin())
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
