@@ -142,6 +142,10 @@ vim.opt.termguicolors = true
 -- Save undo history.
 vim.opt.undofile = true
 
+-- Controls the alignment and display order of items in the popup menu during
+-- Insert mode completion.
+vim.opt.completeopt = {"menuone", "noinsert", "popup", "fuzzy"}
+
 -- Set the default listing style to tree style listing.
 vim.g.netrw_liststyle = 3
 
@@ -261,13 +265,21 @@ end
 vim.api.nvim_create_autocmd({"BufReadPost"}, {callback = restore_cursor})
 
 vim.api.nvim_create_autocmd({"LspAttach"}, {
-  callback = function()
+  callback = function(args)
+    vim.lsp.completion.enable(true, args.data.client_id, args.buf, {autotrigger = true})
+
     -- LSP bindings.
     vim.keymap.set(
       "n", "gd", vim.lsp.buf.definition, {buffer = true, desc = "Go to definition"}
     )
     vim.keymap.set(
-      "n", "K", vim.diagnostic.open_float, {buffer = true, desc = "Open diagnostics"}
+      "n", "K", vim.lsp.buf.hover, {buffer = true, desc = "Hover"}
+    )
+    vim.keymap.set(
+      "n", "<leader>e", vim.diagnostic.open_float, {buffer = true, desc = "Open diagnostics"}
+    )
+    vim.keymap.set(
+      "i", "<C-l>", vim.lsp.completion.get, {buffer = true, desc = "Trigger LSP completion"}
     )
   end
 })
